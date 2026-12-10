@@ -47,8 +47,9 @@ public sealed record ResultadoCreacionSolicitud(
 public sealed record UbicacionExactaSolicitudDto(
     string Direccion,
     string Telefono,
-    double Latitud,
-    double Longitud);
+    double? Latitud,
+    double? Longitud,
+    string PreferenciaContacto);
 
 /// <summary>Resultado de consultar la ubicación exacta de una solicitud.</summary>
 public sealed record ResultadoUbicacionExacta(
@@ -76,7 +77,9 @@ public sealed record RecursoSolicitadoRequest(
 
 /// <summary>
 /// Datos que la capa Web envía para crear una solicitud. Las coordenadas son
-/// obligatorias: la base las permite nulas solo por compatibilidad histórica.
+/// opcionales (accesibilidad: alcanza con la dirección); si llegan, van las
+/// dos. <paramref name="PreferenciaContacto"/> indica cómo prefiere la persona
+/// que la contacten (ver <see cref="ReglasNegocio.PreferenciasContacto"/>).
 /// </summary>
 public sealed record CrearSolicitudRequest(
     Guid CiudadId,
@@ -88,7 +91,8 @@ public sealed record CrearSolicitudRequest(
     string Telefono,
     double? Latitud,
     double? Longitud,
-    IReadOnlyList<RecursoSolicitadoRequest> Recursos);
+    IReadOnlyList<RecursoSolicitadoRequest> Recursos,
+    string PreferenciaContacto = ReglasNegocio.ContactoLlamada);
 
 /// <summary>
 /// Reglas de negocio de las solicitudes: creación, asignación, cancelación y
@@ -144,7 +148,8 @@ public sealed class SolicitudAppService
     /// - el solicitante debe existir, estar activo y tener el email confirmado;
     /// - la zona debe existir, estar activa y pertenecer a la ciudad indicada;
     /// - dirección y teléfono son obligatorios;
-    /// - las coordenadas exactas son obligatorias y deben estar en rango;
+    /// - las coordenadas exactas son opcionales; si llegan, las dos y en rango;
+    /// - la preferencia de contacto es llamada, mensaje o whatsapp;
     /// - debe pedirse al menos un recurso activo, sin repetir tipos.
     /// </summary>
     public async Task<ResultadoCreacionSolicitud> CrearAsync(
@@ -236,13 +241,28 @@ public sealed class SolicitudAppService
             }
         }
 
-        var latitud = solicitud.Latitud;
-        var longitud = solicitud.Longitud;
-        if (latitud is null || longitud is null)
+        var preferencia = (solicitud.PreferenciaContacto ?? string.Empty).Trim().ToLowerInvariant();
+        if (!ReglasNegocio.PreferenciasContacto.Contains(preferencia))
         {
             errores.Add(Error(
-                "CoordenadasRequeridas",
-                "La ubicación exacta es obligatoria para crear una solicitud."));
+                "PreferenciaContactoInvalida",
+                "Elegí cómo preferís que te contacten: llamada, mensaje de texto o WhatsApp."));
+        }
+
+        // Las coordenadas son opcionales: quien no puede usar el mapa (por
+        // ejemplo, con lector de pantalla) pide ayuda solo con la dirección.
+        // Si llegan, tienen que venir las dos y en rango.
+        var latitud = solicitud.Latitud;
+        var longitud = solicitud.Longitud;
+        if (latitud is null && longitud is null)
+        {
+            // Sin punto en el mapa: alcanza con la dirección.
+        }
+        else if (latitud is null || longitud is null)
+        {
+            errores.Add(Error(
+                "CoordenadasIncompletas",
+                "Si marcás la ubicación, completá la latitud y la longitud."));
         }
         else if (!double.IsFinite(latitud.Value) || !double.IsFinite(longitud.Value))
         {
@@ -390,6 +410,7 @@ public sealed class SolicitudAppService
             Telefono = telefono!,
             Latitud = latitud,
             Longitud = longitud,
+            PreferenciaContacto = preferencia,
             CreadoAt = ahora,
             ActualizadoAt = ahora
         });
@@ -500,22 +521,26 @@ public sealed class SolicitudAppService
                 c.Direccion,
                 c.Telefono,
                 c.Latitud,
-                c.Longitud
+                c.Longitud,
+                c.PreferenciaContacto
             })
             .SingleOrDefaultAsync(cancellationToken);
 
-        if (contacto is null || contacto.Latitud is null || contacto.Longitud is null)
+        // Sin punto en el mapa igual se entrega la dirección: la solicitud
+        // pudo cargarse solo con ella (accesibilidad).
+        if (contacto is null)
         {
             return ResultadoUbicacionExacta.Falla(Error(
                 "UbicacionNoDisponible",
-                "La solicitud no tiene datos de ubicación exacta registrados."));
+                "La solicitud no tiene datos de contacto registrados."));
         }
 
         return ResultadoUbicacionExacta.Ok(new UbicacionExactaSolicitudDto(
             contacto.Direccion,
             contacto.Telefono,
-            contacto.Latitud.Value,
-            contacto.Longitud.Value));
+            contacto.Latitud,
+            contacto.Longitud,
+            contacto.PreferenciaContacto));
     }
 
     /// <summary>

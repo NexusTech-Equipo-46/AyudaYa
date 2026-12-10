@@ -56,7 +56,8 @@ public sealed record ContactoSolicitudDto(
     string Direccion,
     string Telefono,
     double? Latitud,
-    double? Longitud);
+    double? Longitud,
+    string PreferenciaContacto);
 
 public sealed record SolicitudDetalleDto(
     Guid Id,
@@ -193,7 +194,8 @@ public sealed class SolicitudConsultasAppService : ServicioBase
                         x.SolicitudContacto.Direccion,
                         x.SolicitudContacto.Telefono,
                         x.SolicitudContacto.Latitud,
-                        x.SolicitudContacto.Longitud)
+                        x.SolicitudContacto.Longitud,
+                        x.SolicitudContacto.PreferenciaContacto)
             })
             .SingleOrDefaultAsync(cancellationToken);
 

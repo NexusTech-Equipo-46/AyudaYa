@@ -575,10 +575,15 @@ CREATE TABLE solicitud_contacto (
     telefono text NOT NULL,
     latitud double precision,
     longitud double precision,
+    -- Accesibilidad: una persona sorda o hipoacúsica puede pedir que no la llamen.
+    preferencia_contacto text NOT NULL DEFAULT 'llamada',
     creado_at timestamptz NOT NULL DEFAULT now(),
     actualizado_at timestamptz NOT NULL DEFAULT now(),
 
     CONSTRAINT pk_solicitud_contacto PRIMARY KEY (solicitud_id),
+    CONSTRAINT ck_solicitud_contacto_preferencia CHECK (
+        preferencia_contacto IN ('llamada', 'mensaje', 'whatsapp')
+    ),
     CONSTRAINT fk_solicitud_contacto_solicitud FOREIGN KEY (solicitud_id)
         REFERENCES solicitud (id) ON DELETE RESTRICT,
     CONSTRAINT ck_solicitud_contacto_direccion CHECK (btrim(direccion) <> ''),

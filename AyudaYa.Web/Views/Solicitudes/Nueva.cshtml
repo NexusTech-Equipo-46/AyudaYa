@@ -152,13 +152,34 @@
                     <span asp-validation-for="Telefono" class="error-campo"></span>
                 </div>
 
+                <fieldset class="grupo" id="PreferenciaContacto" tabindex="-1" aria-describedby="ayuda-preferencia">
+                    <legend>¿Cómo preferís que te contacten?</legend>
+                    <span class="ayuda" id="ayuda-preferencia">Si no podés atender llamadas (por ejemplo, si sos una persona sorda o hipoacúsica), elegí un mensaje. Se lo mostramos a quien te asista.</span>
+                    <div class="opciones-radio">
+                        <label class="opcion">
+                            <input type="radio" name="PreferenciaContacto" value="llamada" checked="@(Model.PreferenciaContacto is not ("mensaje" or "whatsapp"))">
+                            <span><strong>Llamada</strong><small>Que me llamen por teléfono.</small></span>
+                        </label>
+                        <label class="opcion">
+                            <input type="radio" name="PreferenciaContacto" value="mensaje" checked="@(Model.PreferenciaContacto == "mensaje")">
+                            <span><strong>Mensaje de texto</strong><small>SMS al mismo número.</small></span>
+                        </label>
+                        <label class="opcion">
+                            <input type="radio" name="PreferenciaContacto" value="whatsapp" checked="@(Model.PreferenciaContacto == "whatsapp")">
+                            <span><strong>WhatsApp</strong><small>Mensaje escrito por WhatsApp al mismo número.</small></span>
+                        </label>
+                    </div>
+                    <span asp-validation-for="PreferenciaContacto" class="error-campo"></span>
+                </fieldset>
+
                 <fieldset class="grupo selector-ubicacion" aria-describedby="ayuda-ubicacion">
-                    <legend>Ubicación en el mapa</legend>
-                    <span class="ayuda" id="ayuda-ubicacion">Tocá el mapa donde estás o arrastrá el marcador. También podés usar tu ubicación actual.</span>
-                    <div id="selector-mapa" class="selector-mapa" role="application" aria-label="Mapa para elegir tu ubicación"></div>
+                    <legend>Ubicación en el mapa <span class="opcional">(opcional)</span></legend>
+                    <span class="ayuda" id="ayuda-ubicacion">Tocá el mapa donde estás o arrastrá el marcador, o usá tu ubicación actual. Si no podés usar el mapa, alcanza con la dirección exacta que escribiste arriba.</span>
+                    <div id="selector-mapa" class="selector-mapa" role="region" aria-label="Mapa para elegir tu ubicación" aria-describedby="ayuda-ubicacion"></div>
                     <div class="acciones" style="margin-top:.5rem">
                         <button type="button" class="boton boton-secundario" id="usar-mi-ubicacion" hidden>Usar mi ubicación</button>
                     </div>
+                    <p class="ayuda" id="estado-ubicacion" role="status" aria-live="polite"></p>
                     <div class="coordenadas">
                         <div class="campo">
                             <label asp-for="Latitud">Latitud</label>

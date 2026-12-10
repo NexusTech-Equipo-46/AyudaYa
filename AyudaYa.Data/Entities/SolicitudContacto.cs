@@ -19,6 +19,9 @@ public partial class SolicitudContacto
 
     public double? Longitud { get; set; }
 
+    /// <summary>Cómo prefiere que la contacten: llamada, mensaje o whatsapp.</summary>
+    public string PreferenciaContacto { get; set; } = "llamada";
+
     public DateTime CreadoAt { get; set; }
 
     public DateTime ActualizadoAt { get; set; }
