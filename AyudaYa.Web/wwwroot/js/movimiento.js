@@ -11,7 +11,9 @@
         actualizar();
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Sin movimiento si lo pide el sistema o el panel de accesibilidad.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.hasAttribute("data-a11y-sin-movimiento")) return;
 
     // Solo se ocultan las tarjetas que todavía están fuera de la pantalla: nada
     // de lo que ya se ve parpadea.

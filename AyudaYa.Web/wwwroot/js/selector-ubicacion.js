@@ -18,6 +18,16 @@
 
     const zona = document.getElementById("ZonaId");
     const botonUbicacion = document.getElementById("usar-mi-ubicacion");
+    // (opcional) #estado-ubicacion: región role="status" que el lector de pantalla
+    // lee en voz alta. Así quien no ve el mapa se entera de lo que pasó.
+    const estado = document.getElementById("estado-ubicacion");
+
+    function anunciar(texto) {
+        if (!estado) return;
+        // Vaciar y escribir en otro ciclo para que se vuelva a leer un texto repetido.
+        estado.textContent = "";
+        window.setTimeout(() => { estado.textContent = texto; }, 50);
+    }
 
     // Centro por defecto: el de la zona elegida; si todavía no hay zona, el de la primera
     // zona de la lista con coordenadas (así el mapa abre en la ciudad y no en todo el país).
@@ -49,6 +59,7 @@
             marcador.on("dragend", () => {
                 const p = marcador.getLatLng();
                 escribir(p.lat, p.lng);
+                anunciar("Moviste el marcador. Ubicación marcada.");
             });
         } else {
             marcador.setLatLng(punto);
@@ -64,7 +75,10 @@
 
     if (valorActual()) colocar(valorActual()[0], valorActual()[1], false);
 
-    mapa.on("click", (e) => colocar(e.latlng.lat, e.latlng.lng, false));
+    mapa.on("click", (e) => {
+        colocar(e.latlng.lat, e.latlng.lng, false);
+        anunciar("Ubicación marcada en el mapa.");
+    });
 
     // Si se escriben las coordenadas a mano, el marcador las sigue.
     [latitud, longitud].forEach((campo) => campo.addEventListener("change", () => {
@@ -84,11 +98,17 @@
         botonUbicacion.hidden = false;
         botonUbicacion.addEventListener("click", () => {
             botonUbicacion.disabled = true;
+            anunciar("Buscando tu ubicación…");
             navigator.geolocation.getCurrentPosition(
-                (pos) => { botonUbicacion.disabled = false; colocar(pos.coords.latitude, pos.coords.longitude, true); },
+                (pos) => {
+                    botonUbicacion.disabled = false;
+                    colocar(pos.coords.latitude, pos.coords.longitude, true);
+                    anunciar("Listo, marcamos tu ubicación actual en el mapa.");
+                },
                 () => {
                     botonUbicacion.disabled = false;
-                    alert("No pudimos obtener tu ubicación. Tocá el mapa para marcarla.");
+                    // Sin alert(): el mensaje queda en la página y el lector de pantalla lo lee.
+                    anunciar("No pudimos obtener tu ubicación. Podés marcarla en el mapa o seguir solo con la dirección.");
                 },
                 { enableHighAccuracy: true, timeout: 15000 }
             );

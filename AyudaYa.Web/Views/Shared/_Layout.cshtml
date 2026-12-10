@@ -9,8 +9,10 @@
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" asp-append-version="true">
     <link rel="stylesheet" href="~/css/ayudaya.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/movimiento.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/accesibilidad.css" asp-append-version="true">
     @await RenderSectionAsync("Head", required: false)
     <script src="~/js/base.js" asp-append-version="true"></script>
+    <script src="~/js/accesibilidad.js" asp-append-version="true"></script>
     <script src="~/js/movimiento.js" asp-append-version="true" defer></script>
 </head>
 <body>
@@ -37,6 +39,7 @@
             <p>Si hay riesgo de vida, llamá al <a href="tel:911">911</a>.</p>
         </div>
     </footer>
+    <partial name="_PanelAccesibilidad" />
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

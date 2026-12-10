@@ -116,11 +116,31 @@
                     var mapa = Model.Contacto.Latitud is double lat && Model.Contacto.Longitud is double lon
                         ? $"https://www.google.com/maps/dir/?api=1&destination={Formato.Decimal(lat)},{Formato.Decimal(lon)}"
                         : "https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(Model.Contacto.Direccion);
+                    var preferencia = Model.Contacto.PreferenciaContacto;
                     <p class="nota-privada">@Iconos.Candado<span>Son datos privados: usalos solo para esta atención. Dejás de verlos cuando termina.</span></p>
+                    @if (preferencia != AyudaYa.Negocio.ReglasNegocio.ContactoLlamada)
+                    {
+                        @* Accesibilidad: puede ser una persona sorda o hipoacúsica. *@
+                        <div class="alerta alerta-info">@Iconos.AlertaInfo<p><strong>No llames: escribí un mensaje.</strong> Esta persona pidió que la contacten por @(preferencia == AyudaYa.Negocio.ReglasNegocio.ContactoWhatsapp ? "WhatsApp" : "mensaje de texto (SMS)").</p></div>
+                    }
                     <dl class="datos-contacto">
                         <div><dt>Nombre</dt><dd>@Model.Contacto.Nombre</dd></div>
                         <div><dt>Dirección</dt><dd>@Model.Contacto.Direccion</dd></div>
-                        <div><dt>Teléfono</dt><dd><a href="tel:@telefono">@Model.Contacto.Telefono</a></dd></div>
+                        <div><dt>Teléfono</dt><dd>
+                            @if (preferencia == AyudaYa.Negocio.ReglasNegocio.ContactoMensaje)
+                            {
+                                <a href="sms:@telefono">@Model.Contacto.Telefono<span class="visualmente-oculto"> (enviar mensaje de texto)</span></a>
+                            }
+                            else if (preferencia == AyudaYa.Negocio.ReglasNegocio.ContactoWhatsapp)
+                            {
+                                @Model.Contacto.Telefono
+                            }
+                            else
+                            {
+                                <a href="tel:@telefono">@Model.Contacto.Telefono</a>
+                            }
+                        </dd></div>
+                        <div><dt>Prefiere</dt><dd>@AyudaYa.Negocio.ReglasNegocio.DescribirPreferenciaContacto(preferencia)</dd></div>
                     </dl>
                     <div class="acciones"><a class="boton boton-secundario" href="@mapa" target="_blank" rel="noopener noreferrer">Cómo llegar<span class="visualmente-oculto"> (se abre en otra pestaña)</span></a></div>
                 }

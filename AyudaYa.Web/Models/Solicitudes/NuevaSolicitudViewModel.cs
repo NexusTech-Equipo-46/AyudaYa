@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AyudaYa.Negocio;
 using AyudaYa.Negocio.Servicios;
 using AyudaYa.Web.Validaciones;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
@@ -51,11 +52,13 @@ public sealed class NuevaSolicitudViewModel
     [TelefonoValido]
     public string? Telefono { get; set; }
 
-    [Required(ErrorMessage = "Marcá en el mapa dónde estás (o usá tu ubicación).")]
+    [Required(ErrorMessage = "Elegí cómo preferís que te contacten.")]
+    public string PreferenciaContacto { get; set; } = ReglasNegocio.ContactoLlamada;
+
+    // Opcionales: quien no puede usar el mapa pide ayuda solo con la dirección.
     [Range(-90, 90, ErrorMessage = "La latitud tiene que estar entre -90 y 90.")]
     public double? Latitud { get; set; }
 
-    [Required(ErrorMessage = "Marcá en el mapa dónde estás (o usá tu ubicación).")]
     [Range(-180, 180, ErrorMessage = "La longitud tiene que estar entre -180 y 180.")]
     public double? Longitud { get; set; }
 

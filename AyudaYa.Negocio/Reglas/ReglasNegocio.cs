@@ -29,6 +29,25 @@ public static class ReglasNegocio
     public static readonly string[] EstadosOperativos =
         ["operativo", "saturado", "cerrado"];
 
+    public const string ContactoLlamada = "llamada";
+    public const string ContactoMensaje = "mensaje";
+    public const string ContactoWhatsapp = "whatsapp";
+
+    /// <summary>
+    /// Cómo prefiere la persona que la contacten. Existe por accesibilidad:
+    /// una persona sorda o hipoacúsica no puede atender una llamada.
+    /// </summary>
+    public static readonly string[] PreferenciasContacto =
+        [ContactoLlamada, ContactoMensaje, ContactoWhatsapp];
+
+    /// <summary>Texto para mostrar la preferencia de contacto.</summary>
+    public static string DescribirPreferenciaContacto(string? preferencia) => preferencia switch
+    {
+        ContactoMensaje => "Mensaje de texto (SMS)",
+        ContactoWhatsapp => "WhatsApp (mensaje)",
+        _ => "Llamada"
+    };
+
     /// <summary>
     /// Deriva el estado de la solicitud a partir del estado de sus recursos
     /// no cancelados:

@@ -37,7 +37,8 @@ public sealed record ContactoAsignacionDto(
     string Direccion,
     string Telefono,
     double? Latitud,
-    double? Longitud);
+    double? Longitud,
+    string PreferenciaContacto);
 
 public sealed record EventoAsignacionDto(
     string Estado,
@@ -258,7 +259,8 @@ public sealed class AsignacionAppService : ServicioBase
                 a.Contacto.Direccion,
                 a.Contacto.Telefono,
                 a.Contacto.Latitud,
-                a.Contacto.Longitud);
+                a.Contacto.Longitud,
+                a.Contacto.PreferenciaContacto);
         }
 
         var solicitudCerrada = a.SolicitudEstado is "resuelta" or "cancelada";

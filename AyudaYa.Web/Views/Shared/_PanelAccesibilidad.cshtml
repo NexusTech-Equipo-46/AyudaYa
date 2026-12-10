@@ -1,0 +1,93 @@
+@* Botón flotante y panel de accesibilidad. Sin JavaScript el botón queda oculto:
+   los ajustes los aplica y guarda accesibilidad.js (en este navegador). *@
+<button type="button" class="boton-accesibilidad" id="abrir-accesibilidad" aria-haspopup="dialog" aria-controls="panel-accesibilidad" title="Accesibilidad" hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6.6" r="1.7" fill="currentColor"/><path d="M6.5 9.3 12 10.5l5.5-1.2M12 10.5v3.7l-2.7 5M12 14.2l2.7 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="visualmente-oculto">Accesibilidad</span>
+</button>
+
+<dialog id="panel-accesibilidad" class="panel-accesibilidad" aria-labelledby="titulo-accesibilidad">
+    <div class="panel-accesibilidad-cabecera">
+        <h2 id="titulo-accesibilidad">Accesibilidad</h2>
+        <button type="button" class="boton boton-secundario" data-cerrar-accesibilidad>Cerrar</button>
+    </div>
+    <p class="ayuda">Los cambios se aplican al instante y se guardan en este navegador.</p>
+
+    <div class="panel-accesibilidad-grilla">
+        <fieldset class="ajuste">
+            <legend>Colores</legend>
+            <div class="ajuste-opciones">
+                <label><input type="radio" name="a11y-tema" value="predeterminado"> Predeterminados</label>
+                <label><input type="radio" name="a11y-tema" value="oscuro"> Modo oscuro</label>
+                <label><input type="radio" name="a11y-tema" value="alto-contraste"> Alto contraste</label>
+                <label><input type="radio" name="a11y-tema" value="crema"> Fondo crema (lectura cómoda)</label>
+            </div>
+        </fieldset>
+
+        <fieldset class="ajuste">
+            <legend>Colores propios</legend>
+            <div class="ajuste-colores">
+                <label for="a11y-fondo">Color de fondo</label>
+                <input type="color" id="a11y-fondo">
+                <label for="a11y-texto">Color del texto</label>
+                <input type="color" id="a11y-texto">
+            </div>
+            <output id="a11y-contraste" for="a11y-fondo a11y-texto" class="ayuda"></output>
+            <button type="button" class="boton boton-secundario" data-a11y-reiniciar="colores">Quitar colores propios</button>
+        </fieldset>
+
+        <fieldset class="ajuste">
+            <legend>Tamaño de letra</legend>
+            <div class="ajuste-rango">
+                <button type="button" class="boton boton-secundario" data-a11y-paso="tamano" data-delta="-10" aria-label="Achicar la letra">−</button>
+                <input type="range" id="a11y-tamano" min="90" max="200" step="10" aria-label="Tamaño de letra">
+                <button type="button" class="boton boton-secundario" data-a11y-paso="tamano" data-delta="10" aria-label="Agrandar la letra">+</button>
+                <output id="a11y-tamano-valor" for="a11y-tamano"></output>
+            </div>
+        </fieldset>
+
+        <fieldset class="ajuste">
+            <legend>Tipo de letra</legend>
+            <div class="ajuste-opciones">
+                <label><input type="radio" name="a11y-letra" value="predeterminada"> Predeterminada</label>
+                <label><input type="radio" name="a11y-letra" value="serif"> Con serifas</label>
+                <label><input type="radio" name="a11y-letra" value="sans"> Sin serifas</label>
+                <label><input type="radio" name="a11y-letra" value="lectura"> Lectura fácil (dislexia)</label>
+            </div>
+        </fieldset>
+
+        <fieldset class="ajuste">
+            <legend>Espaciado</legend>
+            <label for="a11y-letras">Entre letras</label>
+            <div class="ajuste-rango">
+                <input type="range" id="a11y-letras" min="0" max="0.2" step="0.02">
+                <output id="a11y-letras-valor" for="a11y-letras"></output>
+            </div>
+            <label for="a11y-palabras">Entre palabras</label>
+            <div class="ajuste-rango">
+                <input type="range" id="a11y-palabras" min="0" max="0.4" step="0.04">
+                <output id="a11y-palabras-valor" for="a11y-palabras"></output>
+            </div>
+            <label for="a11y-interlineado">Altura de línea</label>
+            <div class="ajuste-rango">
+                <input type="range" id="a11y-interlineado" min="1.6" max="2.6" step="0.2">
+                <output id="a11y-interlineado-valor" for="a11y-interlineado"></output>
+            </div>
+        </fieldset>
+
+        <fieldset class="ajuste">
+            <legend>Lectura</legend>
+            <div class="ajuste-opciones">
+                <label><input type="checkbox" id="a11y-enlaces"> Resaltar enlaces</label>
+                <label><input type="checkbox" id="a11y-ancho"> Limitar el ancho de los párrafos</label>
+                <label><input type="checkbox" id="a11y-izquierda"> Alinear el texto a la izquierda</label>
+                <label><input type="checkbox" id="a11y-sin-movimiento"> Detener animaciones</label>
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="acciones">
+        <button type="button" class="boton boton-secundario" data-a11y-reiniciar="todo">Restablecer todo</button>
+        <button type="button" class="boton" data-cerrar-accesibilidad>Listo</button>
+    </div>
+    <p class="visualmente-oculto" id="a11y-anuncio" role="status"></p>
+</dialog>

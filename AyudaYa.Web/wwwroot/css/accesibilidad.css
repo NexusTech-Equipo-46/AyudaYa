@@ -1,0 +1,319 @@
+/* Panel de accesibilidad (accesibilidad.js pone los atributos data-* en <html>).
+   Los temas solo cambian las variables de color de ayudaya.css; abajo se corrigen
+   los pocos lugares que usan colores fijos. Contrastes verificados >= 4.5:1. */
+
+/* --- Temas --- */
+
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+    --fondo: #0B1220;
+    --superficie: #111A2E;
+    --texto: #F1F5F9;
+    --texto-suave: #CBD5E1;
+    --borde: #334155;
+    --borde-control: #94A3B8;
+    --principal: #0F766E;
+    --principal-oscuro: #5EEAD4;
+    --principal-claro: #123B3A;
+    --exito: #A3E635;
+    --exito-claro: #1A2E05;
+    --advertencia: #FBBF24;
+    --advertencia-claro: #3A2504;
+    --peligro: #FCA5A5;
+    --peligro-claro: #3F0D0D;
+    --neutro-claro: #1E293B;
+    --neutro-oscuro: #CBD5E1;
+    --foco: #F8FAFC;
+    --sombra: 0 1px 2px rgb(0 0 0 / .4), 0 4px 12px rgb(0 0 0 / .3);
+}
+
+html[data-tema="alto-contraste"] {
+    color-scheme: dark;
+    --fondo: #000000;
+    --superficie: #000000;
+    --texto: #FFFFFF;
+    --texto-suave: #FFFFFF;
+    --borde: #FFFFFF;
+    --borde-control: #FFFFFF;
+    --principal: #005A52;
+    --principal-oscuro: #FFFF00;
+    --principal-claro: #000000;
+    --exito: #A3E635;
+    --exito-claro: #000000;
+    --advertencia: #FFD54A;
+    --advertencia-claro: #000000;
+    --peligro: #FF9C9C;
+    --peligro-claro: #000000;
+    --neutro-claro: #000000;
+    --neutro-oscuro: #FFFFFF;
+    --foco: #FFFF00;
+    --sombra: none;
+}
+
+html[data-tema="crema"] {
+    --fondo: #F7F1E3;
+    --superficie: #FFFCF4;
+    --texto: #2A2116;
+    --texto-suave: #574A36;
+    --borde: #D9CFB8;
+    --neutro-claro: #EFE6D2;
+}
+
+/* Colores propios (fondo y texto elegidos por la persona): los tonos de apoyo
+   siguen a esos dos para que nada quede con un contraste distinto al elegido. */
+html[data-a11y-colores] {
+    --principal-oscuro: var(--texto);
+    --principal-claro: var(--fondo);
+    --exito: var(--texto);
+    --exito-claro: var(--fondo);
+    --advertencia: var(--texto);
+    --advertencia-claro: var(--fondo);
+    --peligro: var(--texto);
+    --peligro-claro: var(--fondo);
+    --neutro-claro: var(--fondo);
+    --neutro-oscuro: var(--texto);
+    --borde: var(--texto);
+    --borde-control: var(--texto);
+    --foco: var(--texto);
+}
+
+/* --- Lugares con colores fijos en ayudaya.css --- */
+
+/* El pie, el aviso y "Saltar al contenido" usan el color del texto como fondo. */
+html:is([data-tema], [data-a11y-colores]) :is(.pie, .aviso-prototipo, .saltar) {
+    background: var(--superficie);
+    color: var(--texto);
+    border-top: 1px solid var(--borde);
+}
+html:is([data-tema], [data-a11y-colores]) .saltar { border: 2px solid var(--texto); }
+html:is([data-tema], [data-a11y-colores]) .pie a { color: var(--principal-oscuro); }
+
+/* Botones con texto blanco sobre colores que en estos temas son claros. */
+html:is([data-tema="oscuro"], [data-a11y-colores]) :is(.boton:not(.boton-secundario), .nav-principal a.boton):hover {
+    background: var(--principal-oscuro);
+    border-color: var(--principal-oscuro);
+    color: var(--fondo);
+}
+html[data-tema="oscuro"] :is(.boton:not(.boton-secundario), .nav-principal a.boton):hover {
+    background: #115E59;
+    border-color: #5EEAD4;
+    color: #FFFFFF;
+}
+html[data-tema="alto-contraste"] :is(.boton:not(.boton-secundario), .nav-principal a.boton) { border-color: #FFFFFF; }
+html[data-tema="alto-contraste"] :is(.boton:not(.boton-secundario), .nav-principal a.boton):hover {
+    background: #FFFF00;
+    border-color: #FFFF00;
+    color: #000000;
+}
+html:is([data-tema="oscuro"], [data-tema="alto-contraste"], [data-a11y-colores]) .boton-peligro { background: #B91C1C; border-color: #B91C1C; color: #FFFFFF; }
+html:is([data-tema="oscuro"], [data-tema="alto-contraste"], [data-a11y-colores]) .boton-peligro:hover { background: #7F1D1D; border-color: #7F1D1D; color: #FFFFFF; }
+html:is([data-tema="oscuro"], [data-tema="alto-contraste"], [data-a11y-colores]) .asig-confirmada { background: #3F6212; border-color: #3F6212; color: #FFFFFF; }
+
+/* El "Ya" de la marca usa el verde principal, que sobre fondo oscuro se lee poco. */
+html:is([data-tema="oscuro"], [data-tema="alto-contraste"], [data-a11y-colores]) .marca em { color: var(--principal-oscuro); }
+
+/* Las ventanas de los mapas tienen fondo blanco fijo en Leaflet. */
+html:is([data-tema], [data-a11y-colores]) :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip) {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+/* --- Letra --- */
+
+html[data-a11y-letra="serif"] body { font-family: Georgia, Cambria, "Times New Roman", serif; }
+html[data-a11y-letra="sans"] body { font-family: Verdana, Tahoma, Arial, sans-serif; }
+/* Letras anchas y bien diferenciadas (b/d, I/l), con un poco más de aire. */
+html[data-a11y-letra="lectura"] body {
+    font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif;
+    letter-spacing: .03em;
+    word-spacing: .08em;
+}
+
+/* Con letra grande, el encabezado puede pasar a dos renglones en vez de cortar el botón de menú. */
+html[data-a11y-letra-grande] .encabezado .contenedor { flex-wrap: wrap; padding-block: .25rem; }
+
+/* Espaciado de texto (WCAG 1.4.12): !important para ganarle a cualquier regla. */
+html[data-a11y-espaciado] body * {
+    letter-spacing: var(--a11y-letras, normal) !important;
+    word-spacing: var(--a11y-palabras, normal) !important;
+}
+html[data-a11y-interlineado] body * { line-height: var(--a11y-interlineado) !important; }
+
+/* --- Ayudas de lectura --- */
+
+html[data-a11y-enlaces] a:not(.boton):not(.marca):not(.saltar):not(.leaflet-bar a) {
+    background: #FFFF00;
+    color: #000000 !important;
+    text-decoration: underline 2px !important;
+    outline: 1px solid #000000;
+}
+html[data-a11y-enlaces] a.boton { text-decoration: underline 2px; }
+
+html[data-a11y-ancho] main :is(p, li, dd, label, legend, .ayuda) { max-width: 70ch; }
+
+html[data-a11y-izquierda] :is(main, .pie, .aviso-prototipo) :is(p, h1, h2, h3, li, dt, dd, th, td, label, legend, blockquote, .ayuda) {
+    text-align: left !important;
+}
+
+html[data-a11y-sin-movimiento] *,
+html[data-a11y-sin-movimiento] *::before,
+html[data-a11y-sin-movimiento] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+html[data-a11y-sin-movimiento] .por-revelar { opacity: 1 !important; }
+html[data-a11y-sin-movimiento]::view-transition-old(root),
+html[data-a11y-sin-movimiento]::view-transition-new(root) { animation: none !important; }
+
+/* --- Botón flotante --- */
+
+.boton-accesibilidad {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: #0F766E;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgb(15 23 42 / .35);
+    cursor: pointer;
+}
+.boton-accesibilidad svg { width: 28px; height: 28px; }
+.boton-accesibilidad:hover { background: #115E59; }
+.boton-accesibilidad:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+html[data-tema="alto-contraste"] .boton-accesibilidad { background: #000000; border-color: #FFFF00; color: #FFFF00; }
+
+/* Que el botón no tape el final del pie. */
+.js .pie { padding-bottom: calc(2rem + 64px); }
+
+/* En el celular, más chico y más pegado al borde: tapa menos al desplazar
+   y sigue por encima de los 44 px que se recomiendan para tocar con el dedo. */
+@media (max-width: 600px) {
+    .boton-accesibilidad { right: 12px; bottom: 12px; width: 48px; height: 48px; }
+    .boton-accesibilidad svg { width: 24px; height: 24px; }
+    .js .pie { padding-bottom: calc(2rem + 52px); }
+}
+
+@media print { .boton-accesibilidad { display: none; } }
+
+/* --- Movimiento (mismas curvas y tiempos que movimiento.css) --- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .boton-accesibilidad {
+        transition: background-color .18s, box-shadow .18s, transform .15s;
+    }
+    .boton-accesibilidad svg { transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+    .boton-accesibilidad:active { transform: scale(.92); }
+
+    /* Al cambiar colores o tema desde el panel, la página se funde al nuevo color. */
+    html.a11y-transicion,
+    html.a11y-transicion *,
+    html.a11y-transicion *::before,
+    html.a11y-transicion *::after {
+        transition: background-color .3s ease, color .3s ease, border-color .3s ease, fill .3s ease !important;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .boton-accesibilidad:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(15 118 110 / .35); }
+    .boton-accesibilidad:hover svg { transform: scale(1.12) rotate(-8deg); }
+}
+
+/* --- Panel --- */
+
+dialog.panel-accesibilidad {
+    max-width: 880px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+}
+.panel-accesibilidad-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.panel-accesibilidad-cabecera h2 { margin: 0; }
+
+/* En el celular el panel sube desde abajo, cerca del botón y al alcance del pulgar. */
+@media (max-width: 600px) {
+    dialog.panel-accesibilidad {
+        width: 100%;
+        max-width: none;
+        max-height: 88vh;
+        margin: auto 0 0;
+        border-radius: var(--radio) var(--radio) 0 0;
+        border-bottom: 0;
+        padding: 1rem 1rem 1.25rem;
+    }
+    .panel-accesibilidad-cabecera {
+        position: sticky;
+        top: -1rem; /* compensa el relleno del panel: queda pegado al borde de arriba */
+        z-index: 1;
+        margin: -1rem -1rem 0;
+        padding: 1rem 1rem .5rem;
+        background: var(--superficie);
+    }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+    dialog.panel-accesibilidad[open] { animation: subir-panel .3s cubic-bezier(.2, .7, .3, 1); }
+}
+@keyframes subir-panel { from { transform: translateY(100%); } }
+.panel-accesibilidad .ayuda { color: var(--texto-suave); }
+
+.panel-accesibilidad-grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.ajuste {
+    margin: 0;
+    padding: .75rem 1rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    min-width: 0;
+}
+.ajuste legend { font-weight: 700; padding: 0 .35rem; }
+.ajuste > label { display: block; font-weight: 600; margin-top: .5rem; }
+.ajuste .boton { margin-top: .5rem; }
+
+.ajuste-opciones { display: grid; gap: .25rem; }
+.ajuste-opciones label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+.ajuste-opciones input { width: 22px; height: 22px; flex: none; accent-color: var(--principal); }
+
+.ajuste-colores {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+.ajuste-colores input[type="color"] {
+    width: 64px;
+    height: 44px;
+    padding: 2px;
+    border: 2px solid var(--borde-control);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    cursor: pointer;
+}
+#a11y-contraste { display: block; margin-top: .5rem; }
+
+.ajuste-rango { display: flex; align-items: center; gap: .5rem; }
+.ajuste-rango input[type="range"] { flex: 1; min-width: 0; height: 44px; accent-color: var(--principal); }
+.ajuste-rango output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.ajuste-rango .boton { margin: 0; min-width: 44px; padding: 0; font-size: 1.25rem; }

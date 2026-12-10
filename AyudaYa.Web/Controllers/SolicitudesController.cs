@@ -122,7 +122,8 @@ public sealed class SolicitudesController : ControladorAyudaYa
                     modelo.Latitud,
                     modelo.Longitud,
                     elegidos.Select(x => new RecursoSolicitadoRequest(
-                        x.Recurso.TipoRecursoId, x.Recurso.Personas!.Value, x.Recurso.Detalle)).ToList()),
+                        x.Recurso.TipoRecursoId, x.Recurso.Personas!.Value, x.Recurso.Detalle)).ToList(),
+                    modelo.PreferenciaContacto),
                 cancellationToken);
 
             if (resultado.Exito)

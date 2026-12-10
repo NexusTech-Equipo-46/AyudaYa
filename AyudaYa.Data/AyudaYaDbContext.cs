@@ -613,6 +613,9 @@ public partial class AyudaYaDbContext : IdentityDbContext<UsuarioIdentity, RolId
             entity.Property(e => e.Latitud).HasColumnName("latitud");
             entity.Property(e => e.Longitud).HasColumnName("longitud");
             entity.Property(e => e.Telefono).HasColumnName("telefono");
+            entity.Property(e => e.PreferenciaContacto)
+                .HasDefaultValue("llamada")
+                .HasColumnName("preferencia_contacto");
 
             entity.HasOne(d => d.Solicitud).WithOne(p => p.SolicitudContacto)
                 .HasForeignKey<SolicitudContacto>(d => d.SolicitudId)
